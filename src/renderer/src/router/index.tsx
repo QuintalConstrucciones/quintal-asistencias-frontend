@@ -1,0 +1,67 @@
+import { Routes, Route, Navigate } from 'react-router-dom'
+import PrivateRoute from '@/router/PrivateRoute'
+import PublicRoute from '@/router/PublicRoute'
+
+import Login from '@/pages/auth/Login'
+import Layout from '@/components/layout/Layout'
+
+import AsistenciaDiaria from '@/pages/asistencia/AsistenciaDiaria'
+import ImportarTXT from '@/pages/asistencia/ImportarTXT'
+import Historial from '@/pages/asistencia/Historial'
+
+import ReporteAsistenciaDiaria from '@/pages/reportes/AsistenciaDiaria'
+import ReporteSemanal from '@/pages/reportes/ReporteSemanal'
+import RegistroActividades from '@/pages/reportes/RegistroActividades'
+
+import Trabajadores from '@/pages/trabajadores/Trabajadores'
+import DetalleTrabajador from '@/pages/trabajadores/DetalleTrabajador'
+
+import Incidencias from '@/pages/incidencias/Incidencias'
+
+import Categorias from '@/pages/configuracion/Categorias'
+import Turnos from '@/pages/configuracion/Turnos'
+
+export default function AppRouter() {
+  return (
+    <Routes>
+      <Route
+        path="/login"
+        element={
+          <PublicRoute>
+            <Login />
+          </PublicRoute>
+        }
+      />
+
+      <Route
+        path="/"
+        element={
+          <PrivateRoute>
+            <Layout />
+          </PrivateRoute>
+        }
+      >
+        <Route index element={<Navigate to="/asistencia" replace />} />
+
+        <Route path="asistencia" element={<AsistenciaDiaria />} />
+        <Route path="asistencia/importar" element={<ImportarTXT />} />
+        <Route path="asistencia/historial" element={<Historial />} />
+
+        <Route path="reportes" element={<ReporteAsistenciaDiaria />} />
+        <Route path="reportes/semanal" element={<ReporteSemanal />} />
+        <Route path="reportes/actividades" element={<RegistroActividades />} />
+
+        <Route path="trabajadores" element={<Trabajadores />} />
+        <Route path="trabajadores/:id" element={<DetalleTrabajador />} />
+
+        <Route path="incidencias" element={<Incidencias />} />
+
+        <Route path="configuracion" element={<Navigate to="/configuracion/categorias" replace />} />
+        <Route path="configuracion/categorias" element={<Categorias />} />
+        <Route path="configuracion/turnos" element={<Turnos />} />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
+}
