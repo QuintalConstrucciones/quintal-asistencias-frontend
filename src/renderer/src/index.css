@@ -1,1 +1,8 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@theme {
+  --color-quintal: #c2703e;
+  --color-quintal-dark: #a85e33;
+  --color-quintal-light: #f5f0eb;
+}
+
