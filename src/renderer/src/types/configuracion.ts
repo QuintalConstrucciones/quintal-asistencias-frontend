@@ -1,5 +1,5 @@
 export interface Turno {
-  id: number
+  turno_id: number
   nombre: string
   hora_entrada: string
   hora_salida: string
@@ -18,7 +18,7 @@ export interface TurnoFormData {
 }
 
 export interface Categoria {
-  id: number
+  categoria_id: number
   nombre: string
   descripcion: string
   activo: number
