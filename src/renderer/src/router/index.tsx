@@ -18,6 +18,7 @@ import DetalleTrabajador from '@/pages/trabajadores/DetalleTrabajador'
 
 import Incidencias from '@/pages/incidencias/Incidencias'
 
+import Configuracion from '@/pages/configuracion/Configuracion'
 import Categorias from '@/pages/configuracion/Categorias'
 import Turnos from '@/pages/configuracion/Turnos'
 
@@ -56,9 +57,11 @@ export default function AppRouter() {
 
         <Route path="incidencias" element={<Incidencias />} />
 
-        <Route path="configuracion" element={<Navigate to="/configuracion/categorias" replace />} />
-        <Route path="configuracion/categorias" element={<Categorias />} />
-        <Route path="configuracion/turnos" element={<Turnos />} />
+        <Route path="configuracion" element={<Configuracion />}>
+          <Route index element={<Navigate to="/configuracion/categorias" replace />} />
+          <Route path="categorias" element={<Categorias />} />
+          <Route path="turnos" element={<Turnos />} />
+        </Route>
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,4 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom'
+import Quintal from '@/assets/quintal_icon.png'
 import {
   LayoutDashboard,
   ClipboardCheck,
@@ -48,16 +49,14 @@ export default function Sidebar() {
   }
 
   return (
-    <aside className="w-52 bg-[#1a1a1a] text-white flex flex-col shrink-0">
+    <aside className="w-52 bg-[#0F0101] text-white flex flex-col shrink-0">
       {/* Brand */}
       <div className="px-4 py-4 border-b border-white/10">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold bg-[#C2703E]">
-            Q
-          </div>
+          <img src={Quintal} alt="Quintal Logo" className="w-8 h-8" />
           <div>
             <p className="text-sm font-semibold leading-tight">Quintal</p>
-            <p className="text-[11px] text-gray-400 uppercase tracking-wider">Construcciones</p>
+            <p className="text-[11px] text-gray-300 uppercase tracking-wider">Construcciones</p>
           </div>
         </div>
       </div>
@@ -66,7 +65,7 @@ export default function Sidebar() {
       <nav className="flex-1 px-3 py-4 space-y-5 overflow-y-auto">
         {navItems.map((group) => (
           <div key={group.section}>
-            <p className="text-[10px] text-gray-500 font-semibold uppercase tracking-wider mb-2 px-2">
+            <p className="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-2 px-2">
               {group.section}
             </p>
             <ul className="space-y-0.5">
@@ -78,7 +77,7 @@ export default function Sidebar() {
                       `flex items-center gap-2.5 px-2.5 py-2 rounded-md text-[13px] transition-colors ${
                         isActive
                           ? 'bg-white/10 text-white font-medium'
-                          : 'text-gray-400 hover:text-white hover:bg-white/5'
+                          : 'text-gray-300 hover:text-white hover:bg-white/5'
                       }`
                     }
                   >
@@ -100,11 +99,11 @@ export default function Sidebar() {
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-[13px] text-white truncate">{usuario.nombre || 'Usuario'}</p>
-            <p className="text-[11px] text-gray-500 truncate">{usuario.rol || 'Sin rol'}</p>
+            <p className="text-[11px] text-gray-400 truncate">{usuario.rol || 'Sin rol'}</p>
           </div>
           <button
             onClick={handleLogout}
-            className="text-gray-500 hover:text-white transition-colors shrink-0"
+            className="text-gray-300 hover:text-white transition-colors shrink-0"
             title="Cerrar sesión"
           >
             <LogOut size={14} />

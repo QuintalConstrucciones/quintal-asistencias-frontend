@@ -47,7 +47,7 @@ export default function Header() {
             Período activo: {formatShort(monday)} - {formatShort(sunday)}
           </span>
         </div>
-        <span className="text-[12px] text-gray-400">
+        <span className="text-[12px] text-gray-500">
           {fecha} · {diaSemanaCapitalized}
         </span>
       </div>
