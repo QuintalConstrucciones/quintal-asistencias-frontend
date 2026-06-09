@@ -1,3 +1,18 @@
+export interface NoRegistradoItem {
+  numero_empleado_raw: string
+  nombre_raw: string | null
+}
+
+export interface RegistroRawItem {
+  numero_empleado_raw: string
+  nombre_raw: string | null
+  evento: 'IN' | 'OUT'
+  fecha_hora: string
+  resultado: 'procesado' | 'duplicado' | 'empleado_no_encontrado'
+  asistencia_estado: string | null
+  tuvo_retardo: number | null
+}
+
 export interface ImportacionResultado {
   importacion_id: number
   procesados: number
@@ -8,17 +23,15 @@ export interface ImportacionResultado {
   registros: RegistroRawItem[]
 }
 
-export interface NoRegistradoItem {
-  numero_empleado_raw: string
-  nombre_raw: string
-}
-
-export interface RegistroRawItem {
-  numero_empleado: string
-  nombre: string
-  evento: 'IN' | 'OUT'
-  fecha_hora: string
-  resultado: 'procesado' | 'duplicado' | 'empleado_no_encontrado'
+export interface ImportacionDetalle {
+  importacion_id: number
+  fecha_importacion: string
+  ruta: string
+  procesados: number
+  duplicados_descartados: number
+  no_registrados: number
+  tiempo_proceso: number
+  registros: RegistroRawItem[]
 }
 
 export interface ImportacionHistorialItem {
@@ -29,6 +42,13 @@ export interface ImportacionHistorialItem {
   registros_procesados: number
   errores: number
   estado: string
+}
+
+export interface ImportacionHistorialResponse {
+  total: number
+  page: number
+  per_page: number
+  data: ImportacionHistorialItem[]
 }
 
 export interface PaginatedResponse<T> {
