@@ -5,6 +5,7 @@ import PublicRoute from '@/router/PublicRoute'
 import Login from '@/pages/auth/Login'
 import Layout from '@/components/layout/Layout'
 
+import AsistenciaLayout from '@/pages/asistencia/AsistenciaLayout'
 import AsistenciaDiaria from '@/pages/asistencia/AsistenciaDiaria'
 import ImportarTXT from '@/pages/asistencia/ImportarTXT'
 import Historial from '@/pages/asistencia/Historial'
@@ -44,9 +45,11 @@ export default function AppRouter() {
       >
         <Route index element={<Navigate to="/asistencia" replace />} />
 
-        <Route path="asistencia" element={<AsistenciaDiaria />} />
-        <Route path="asistencia/importar" element={<ImportarTXT />} />
-        <Route path="asistencia/historial" element={<Historial />} />
+        <Route path="asistencia" element={<AsistenciaLayout />}>
+          <Route index element={<AsistenciaDiaria />} />
+          <Route path="importar" element={<ImportarTXT />} />
+          <Route path="historial" element={<Historial />} />
+        </Route>
 
         <Route path="reportes" element={<ReporteAsistenciaDiaria />} />
         <Route path="reportes/semanal" element={<ReporteSemanal />} />

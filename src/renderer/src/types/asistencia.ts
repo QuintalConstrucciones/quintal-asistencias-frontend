@@ -16,16 +16,24 @@ export interface Asistencia {
 }
 
 export interface AsistenciaDiariaItem {
-  id: number
+  id_empleado: number
   numero_empleado: string
   nombre: string
   categoria: string
+  horario: string | null
   entrada_real: string | null
   salida_real: string | null
-  estado: EstadoAsistencia
+  estado: string
   tuvo_retardo: number
   salio_antes: number
-  actividad?: string | null
+}
+
+export interface AsistenciaDiariaResponse {
+  fecha: string
+  total: number
+  page: number
+  per_page: number
+  data: AsistenciaDiariaItem[]
 }
 
 export interface AsistenciaSemanalItem {
