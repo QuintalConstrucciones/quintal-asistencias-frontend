@@ -69,6 +69,7 @@ export interface TrabajadorListResponse {
 }
 
 export interface TrabajadorDetalleTurnoDefault {
+  turno_id: number
   nombre: string
   hora_entrada: string
   hora_salida: string
@@ -76,6 +77,7 @@ export interface TrabajadorDetalleTurnoDefault {
 
 export interface TrabajadorDetalleExcepcion {
   dia_semana: number
+  turno_id: number
   turno_nombre: string
   hora_entrada: string | null
   hora_salida: string | null
@@ -91,6 +93,7 @@ export interface TrabajadorDetalle {
   nss: string
   fecha_nacimiento: string
   fecha_ingreso: string
+  categoria_id: number
   categoria: string
   activo: number
   turno_default: TrabajadorDetalleTurnoDefault | null
@@ -124,6 +127,32 @@ export interface TrabajadorIncidenciasResponse {
 }
 
 export interface TrabajadorBajaResponse {
+  numero_empleado: string
+  nombre_completo: string
+}
+
+// ── Alta / edición ───────────────────────────────────────────────────────────
+
+export interface TrabajadorExcepcionPayload {
+  dia_semana: number
+  turno_id: number
+}
+
+export interface TrabajadorPayload {
+  numero_empleado: string
+  nombre: string
+  apellido_paterno: string
+  apellido_materno: string | null
+  curp: string | null
+  nss: string | null
+  fecha_nacimiento: string | null
+  fecha_ingreso: string | null
+  categoria_id: number
+  turno_default_id: number
+  excepciones: TrabajadorExcepcionPayload[]
+}
+
+export interface TrabajadorMutacionResponse {
   numero_empleado: string
   nombre_completo: string
 }

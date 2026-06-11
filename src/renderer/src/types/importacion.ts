@@ -3,14 +3,22 @@ export interface NoRegistradoItem {
   nombre_raw: string | null
 }
 
+export type ResultadoRaw = 'procesado' | 'duplicado' | 'empleado_no_encontrado' | 'ignorado'
+
 export interface RegistroRawItem {
   numero_empleado_raw: string
   nombre_raw: string | null
   evento: 'IN' | 'OUT'
   fecha_hora: string
-  resultado: 'procesado' | 'duplicado' | 'empleado_no_encontrado'
+  resultado: ResultadoRaw
   asistencia_estado: string | null
   tuvo_retardo: number | null
+}
+
+export interface IgnorarNoRegistradoResponse {
+  numero_empleado_raw: string
+  checadas_ignoradas: number
+  no_registrados_restantes: number
 }
 
 export interface ImportacionResultado {

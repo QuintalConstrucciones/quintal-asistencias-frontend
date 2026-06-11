@@ -4,7 +4,9 @@ import type {
   TrabajadorDetalle,
   TrabajadorAsistenciaResponse,
   TrabajadorIncidenciasResponse,
-  TrabajadorBajaResponse
+  TrabajadorBajaResponse,
+  TrabajadorPayload,
+  TrabajadorMutacionResponse
 } from '@/types/trabajador'
 
 export interface TrabajadorFiltros {
@@ -27,6 +29,16 @@ export const trabajadorService = {
     if (filtros.turno_id != null) params.turno_id = filtros.turno_id
     if (filtros.activo != null) params.activo = filtros.activo
     const { data } = await api.get('/trabajadores', { params })
+    return data
+  },
+
+  async crear(payload: TrabajadorPayload): Promise<TrabajadorMutacionResponse> {
+    const { data } = await api.post('/trabajadores', payload)
+    return data
+  },
+
+  async actualizar(id: number, payload: TrabajadorPayload): Promise<TrabajadorMutacionResponse> {
+    const { data } = await api.put(`/trabajadores/${id}`, payload)
     return data
   },
 

@@ -17,6 +17,8 @@ import RegistroActividades from '@/pages/reportes/RegistroActividades'
 
 import Trabajadores from '@/pages/trabajadores/Trabajadores'
 import DetalleTrabajador from '@/pages/trabajadores/DetalleTrabajador'
+import AltaTrabajador from '@/pages/trabajadores/AltaTrabajador'
+import EditarTrabajador from '@/pages/trabajadores/EditarTrabajador'
 
 import Incidencias from '@/pages/incidencias/Incidencias'
 
@@ -58,7 +60,9 @@ export default function AppRouter() {
         <Route path="reportes/actividades" element={<RegistroActividades />} />
 
         <Route path="trabajadores" element={<Trabajadores />} />
+        <Route path="trabajadores/nuevo" element={<AltaTrabajador />} />
         <Route path="trabajadores/:id" element={<DetalleTrabajador />} />
+        <Route path="trabajadores/:id/editar" element={<EditarTrabajador />} />
 
         <Route path="incidencias" element={<Incidencias />} />
 

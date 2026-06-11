@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Search, Eye, Pencil, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Search, Eye, Pencil, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import { trabajadorService } from '@/services/trabajador.service'
 import { categoriaService, turnoService } from '@/services/configuracion.service'
 import type { TrabajadorListItem } from '@/types/trabajador'
@@ -56,8 +56,14 @@ export default function Trabajadores() {
   }, [fetchTrabajadores])
 
   useEffect(() => {
-    categoriaService.listar().then(({ data }) => setCategorias(data)).catch(() => {})
-    turnoService.listar().then(({ data }) => setTurnos(data)).catch(() => {})
+    categoriaService
+      .listar()
+      .then(({ data }) => setCategorias(data))
+      .catch(() => {})
+    turnoService
+      .listar()
+      .then(({ data }) => setTurnos(data))
+      .catch(() => {})
   }, [])
 
   const handleBuscarKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -77,6 +83,13 @@ export default function Trabajadores() {
       {/* Encabezado */}
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-gray-900">Trabajadores</h1>
+        <button
+          onClick={() => navigate('/trabajadores/nuevo')}
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-quintal rounded-lg hover:bg-quintal-dark transition-colors cursor-pointer"
+        >
+          <Plus size={16} />
+          Alta de trabajador
+        </button>
       </div>
 
       {/* Filtros */}
@@ -196,9 +209,7 @@ export default function Trabajadores() {
                     <td className="px-4 py-3.5 text-sm font-medium text-quintal">
                       {t.numero_empleado}
                     </td>
-                    <td className="px-4 py-3.5 text-sm font-semibold text-gray-900">
-                      {t.nombre}
-                    </td>
+                    <td className="px-4 py-3.5 text-sm font-semibold text-gray-900">{t.nombre}</td>
                     <td className="px-4 py-3.5 text-sm text-gray-600 font-mono text-xs">
                       {t.curp || '—'}
                     </td>
@@ -223,9 +234,7 @@ export default function Trabajadores() {
                     <td className="px-4 py-3.5">
                       <span
                         className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${
-                          t.activo
-                            ? 'bg-green-100 text-green-900'
-                            : 'bg-gray-100 text-gray-600'
+                          t.activo ? 'bg-green-100 text-green-900' : 'bg-gray-100 text-gray-600'
                         }`}
                       >
                         <span
@@ -246,9 +255,9 @@ export default function Trabajadores() {
                           <Eye size={14} />
                         </button>
                         <button
-                          disabled
-                          className="p-1.5 text-gray-300 rounded cursor-not-allowed"
-                          title="Editar (próximamente)"
+                          onClick={() => navigate(`/trabajadores/${t.trabajador_id}/editar`)}
+                          className="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors"
+                          title="Editar"
                         >
                           <Pencil size={14} />
                         </button>
@@ -292,9 +301,7 @@ export default function Trabajadores() {
                       key={p}
                       onClick={() => setPage(p as number)}
                       className={`min-w-[32px] h-8 rounded text-sm font-medium transition-colors ${
-                        page === p
-                          ? 'bg-quintal text-white'
-                          : 'text-gray-600 hover:bg-gray-100'
+                        page === p ? 'bg-quintal text-white' : 'text-gray-600 hover:bg-gray-100'
                       }`}
                     >
                       {p}

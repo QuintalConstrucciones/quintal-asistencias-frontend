@@ -4,19 +4,14 @@ import { ArrowLeft, Pencil, Calendar, Clock } from 'lucide-react'
 import { trabajadorService } from '@/services/trabajador.service'
 import DarDeBajaModal from '@/pages/trabajadores/DarDeBajaModal'
 import { TIPO_INCIDENCIA_LABELS } from '@/types/incidencia'
-import type { TrabajadorDetalle, TrabajadorAsistenciaItem, TrabajadorIncidenciaItem } from '@/types/trabajador'
+import type {
+  TrabajadorDetalle,
+  TrabajadorAsistenciaItem,
+  TrabajadorIncidenciaItem
+} from '@/types/trabajador'
+import { DIAS_SEMANA } from '@/utils/trabajador'
 
 type Tab = 'general' | 'turnos' | 'asistencia' | 'incidencias'
-
-const DIAS_SEMANA: Record<number, string> = {
-  0: 'Domingo',
-  1: 'Lunes',
-  2: 'Martes',
-  3: 'Miércoles',
-  4: 'Jueves',
-  5: 'Viernes',
-  6: 'Sábado'
-}
 
 function calcularEdad(fechaNacimiento: string): number {
   const hoy = new Date()
@@ -37,8 +32,10 @@ function estadoAsistenciaLabel(item: TrabajadorAsistenciaItem): {
 } {
   if (item.estado === 'falta') return { label: 'Falta', className: 'bg-red-100 text-red-700' }
   if (item.tuvo_retardo) return { label: 'Retardo', className: 'bg-amber-100 text-amber-700' }
-  if (item.estado === 'puntual') return { label: 'Puntual', className: 'bg-green-100 text-green-800' }
-  if (item.estado === 'incompleta') return { label: 'Incompleta', className: 'bg-gray-100 text-gray-600' }
+  if (item.estado === 'puntual')
+    return { label: 'Puntual', className: 'bg-green-100 text-green-800' }
+  if (item.estado === 'incompleta')
+    return { label: 'Incompleta', className: 'bg-gray-100 text-gray-600' }
   return { label: item.estado, className: 'bg-gray-100 text-gray-600' }
 }
 
@@ -111,9 +108,7 @@ export default function DetalleTrabajador() {
   }, [tab, trabajadorId, pageIncidencias])
 
   const nombreCompleto = detalle
-    ? [detalle.nombre, detalle.apellido_paterno, detalle.apellido_materno]
-        .filter(Boolean)
-        .join(' ')
+    ? [detalle.nombre, detalle.apellido_paterno, detalle.apellido_materno].filter(Boolean).join(' ')
     : ''
 
   const tabs: { key: Tab; label: string }[] = [
@@ -156,9 +151,7 @@ export default function DetalleTrabajador() {
                     <h1 className="text-xl font-bold text-gray-900">{nombreCompleto}</h1>
                     <span
                       className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${
-                        detalle.activo
-                          ? 'bg-green-100 text-green-900'
-                          : 'bg-gray-100 text-gray-600'
+                        detalle.activo ? 'bg-green-100 text-green-900' : 'bg-gray-100 text-gray-600'
                       }`}
                     >
                       <span
@@ -182,9 +175,9 @@ export default function DetalleTrabajador() {
               {/* Acciones */}
               <div className="flex items-center gap-2">
                 <button
-                  disabled
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium border border-gray-300 rounded-lg text-gray-400 cursor-not-allowed"
-                  title="Editar (próximamente)"
+                  onClick={() => navigate(`/trabajadores/${trabajadorId}/editar`)}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
+                  title="Editar"
                 >
                   <Pencil size={14} />
                   Editar
@@ -287,8 +280,9 @@ export default function DetalleTrabajador() {
                             {detalle.turno_default.nombre}
                           </p>
                           <p className="text-xs text-gray-500">
-                            {detalle.turno_default.hora_entrada} – {detalle.turno_default.hora_salida}{' '}
-                            · Aplica todos los días sin excepción
+                            {detalle.turno_default.hora_entrada} –{' '}
+                            {detalle.turno_default.hora_salida} · Aplica todos los días sin
+                            excepción
                           </p>
                         </div>
                       </div>
@@ -384,7 +378,10 @@ export default function DetalleTrabajador() {
                         <tbody>
                           {asistencia.length === 0 ? (
                             <tr>
-                              <td colSpan={4} className="px-4 py-10 text-center text-sm text-gray-500">
+                              <td
+                                colSpan={4}
+                                className="px-4 py-10 text-center text-sm text-gray-500"
+                              >
                                 Sin registros de asistencia
                               </td>
                             </tr>
@@ -392,7 +389,10 @@ export default function DetalleTrabajador() {
                             asistencia.map((a, idx) => {
                               const estado = estadoAsistenciaLabel(a)
                               return (
-                                <tr key={idx} className="border-b border-gray-100 hover:bg-gray-50/50">
+                                <tr
+                                  key={idx}
+                                  className="border-b border-gray-100 hover:bg-gray-50/50"
+                                >
                                   <td className="px-4 py-3 text-sm text-gray-800">{a.fecha}</td>
                                   <td className="px-4 py-3 text-sm text-gray-700 font-medium">
                                     {a.entrada_real ?? '—'}
@@ -452,13 +452,19 @@ export default function DetalleTrabajador() {
                         <tbody>
                           {incidencias.length === 0 ? (
                             <tr>
-                              <td colSpan={4} className="px-4 py-10 text-center text-sm text-gray-500">
+                              <td
+                                colSpan={4}
+                                className="px-4 py-10 text-center text-sm text-gray-500"
+                              >
                                 Sin incidencias registradas
                               </td>
                             </tr>
                           ) : (
                             incidencias.map((inc) => (
-                              <tr key={inc.folio} className="border-b border-gray-100 hover:bg-gray-50/50">
+                              <tr
+                                key={inc.folio}
+                                className="border-b border-gray-100 hover:bg-gray-50/50"
+                              >
                                 <td className="px-4 py-3 text-sm font-medium text-gray-800">
                                   {inc.folio}
                                 </td>
@@ -466,7 +472,9 @@ export default function DetalleTrabajador() {
                                   <span
                                     className={`inline-flex text-xs font-medium px-2 py-0.5 rounded-full ${tipoIncidenciaStyle(inc.tipo)}`}
                                   >
-                                    {TIPO_INCIDENCIA_LABELS[inc.tipo as keyof typeof TIPO_INCIDENCIA_LABELS] ?? inc.tipo}
+                                    {TIPO_INCIDENCIA_LABELS[
+                                      inc.tipo as keyof typeof TIPO_INCIDENCIA_LABELS
+                                    ] ?? inc.tipo}
                                   </span>
                                 </td>
                                 <td className="px-4 py-3 text-sm text-gray-700">{inc.fecha}</td>
