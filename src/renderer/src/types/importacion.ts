@@ -48,8 +48,7 @@ export interface ImportacionHistorialItem {
   ruta: string
   importado_por: string
   registros_procesados: number
-  errores: number
-  estado: string
+  ids_no_registrados: number
 }
 
 export interface ImportacionHistorialResponse {

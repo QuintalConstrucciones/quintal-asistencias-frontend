@@ -6,7 +6,8 @@ const routeTitles: Record<string, string> = {
   '/incidencias': 'Incidencias',
   '/trabajadores': 'Trabajadores',
   '/reportes': 'Reportes',
-  '/configuracion/categorias': 'Configuración'
+  '/configuracion/categorias': 'Configuración',
+  '/perfil': 'Mi perfil'
 }
 
 export default function Header() {

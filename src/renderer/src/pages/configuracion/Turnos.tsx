@@ -122,7 +122,7 @@ export default function Turnos() {
             </tr>
           </thead>
           <tbody>
-            {turnos.map((turno) => {
+            {turnos.filter((t) => t.turno_id !== TURNO_DESCANSO_ID).map((turno) => {
               const esDescanso = turno.turno_id === TURNO_DESCANSO_ID
               return (
                 <tr
@@ -172,7 +172,7 @@ export default function Turnos() {
                 </tr>
               )
             })}
-            {turnos.length === 0 && (
+            {turnos.filter((t) => t.turno_id !== TURNO_DESCANSO_ID).length === 0 && (
               <tr>
                 <td colSpan={5} className="px-6 py-12 text-center text-sm text-gray-600">
                   No hay turnos registrados

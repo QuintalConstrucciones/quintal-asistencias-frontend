@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useNavigate, useParams, Link } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Check } from 'lucide-react'
 import { trabajadorService } from '@/services/trabajador.service'
 import { categoriaService, turnoService } from '@/services/configuracion.service'
@@ -109,7 +109,7 @@ export default function EditarTrabajador() {
     setError('')
     try {
       await trabajadorService.actualizar(trabajadorId, formToPayload(form))
-      navigate(`/trabajadores/${trabajadorId}`)
+      navigate(-1)
     } catch (err) {
       setError(mensajeError(err, 'No se pudieron guardar los cambios. Inténtalo de nuevo.'))
       setSaving(false)
@@ -120,13 +120,13 @@ export default function EditarTrabajador() {
     <div className="flex flex-col gap-5 max-w-4xl">
       {/* Encabezado */}
       <div>
-        <Link
-          to={`/trabajadores/${trabajadorId}`}
-          className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-800 transition-colors"
+        <button
+          onClick={() => navigate(-1)}
+          className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-800 transition-colors cursor-pointer"
         >
           <ArrowLeft size={14} />
           Cancelar edición
-        </Link>
+        </button>
         <h1 className="text-2xl font-bold text-gray-900 mt-2">Editar trabajador</h1>
         <p className="text-sm text-gray-500 mt-0.5">
           Los cambios no afectan el historial previo de asistencias e incidencias

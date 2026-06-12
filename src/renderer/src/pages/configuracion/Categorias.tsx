@@ -114,7 +114,7 @@ export default function Categorias() {
                 Descripción
               </th>
               <th className="text-right text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3">
-                Trabajadores
+                Asignados
               </th>
               <th className="text-left text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3">
                 Estado
@@ -155,14 +155,14 @@ export default function Categorias() {
                   <div className="flex items-center gap-1">
                     <button
                       onClick={() => openEdit(categoria)}
-                      className="p-1.5 text-gray-600 hover:text-blue-800 hover:bg-blue-200 hover:rounded transition-colors"
+                      className="p-1.5 text-gray-600 hover:text-blue-800 hover:bg-blue-200 hover:rounded transition-colors cursor-pointer"
                       title="Editar"
                     >
                       <Pencil size={14} />
                     </button>
                     <button
                       onClick={() => openDelete(categoria)}
-                      className="p-1.5 text-gray-600 hover:text-red-800 hover:bg-red-200 hover:rounded transition-colors"
+                      className="p-1.5 text-gray-600 hover:text-red-800 hover:bg-red-200 hover:rounded transition-colors cursor-pointer"
                       title="Eliminar"
                     >
                       <Trash2 size={14} />

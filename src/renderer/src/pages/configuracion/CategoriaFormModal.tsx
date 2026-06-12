@@ -66,7 +66,7 @@ export default function CategoriaFormModal({
           <h3 className="text-lg font-semibold text-gray-900">
             {categoria ? 'Editar categoría' : 'Nueva categoría laboral'}
           </h3>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
+          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 cursor-pointer">
             <X size={18} />
           </button>
         </div>
@@ -87,7 +87,7 @@ export default function CategoriaFormModal({
                 setForm({ ...form, nombre: e.target.value })
                 if (errors.nombre) setErrors({ ...errors, nombre: '' })
               }}
-              placeholder="Ej. Soldador"
+              placeholder="Ej. Media cuchara"
               className={`w-full px-3 py-2.5 rounded-lg border text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none transition-colors ${
                 errors.nombre
                   ? 'border-red-300 focus:border-red-400 focus:ring-1 focus:ring-red-400'
@@ -122,14 +122,14 @@ export default function CategoriaFormModal({
         <div className="flex justify-end gap-3 mt-6">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-sm text-gray-600 hover:text-gray-800 hover:bg-gray-200 hover:rounded-lg transition-colors"
+            className="px-4 py-2 text-sm text-gray-600 hover:text-gray-800 hover:bg-gray-200 hover:rounded-lg transition-colors cursor-pointer"
           >
             Cancelar
           </button>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="px-4 py-2 bg-quintal hover:bg-quintal-dark text-white text-sm font-medium rounded-lg transition-colors disabled:opacity-60"
+            className="px-4 py-2 bg-quintal hover:bg-quintal-dark text-white text-sm font-medium rounded-lg transition-colors disabled:opacity-60 cursor-pointer"
           >
             {saving ? 'Guardando...' : 'Guardar'}
           </button>

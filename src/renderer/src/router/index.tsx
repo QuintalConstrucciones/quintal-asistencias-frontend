@@ -3,6 +3,7 @@ import PrivateRoute from '@/router/PrivateRoute'
 import PublicRoute from '@/router/PublicRoute'
 
 import Login from '@/pages/auth/Login'
+import Perfil from '@/pages/auth/Perfil'
 import Layout from '@/components/layout/Layout'
 
 import AsistenciaLayout from '@/pages/asistencia/AsistenciaLayout'
@@ -66,6 +67,8 @@ export default function AppRouter() {
         <Route path="trabajadores/nuevo" element={<AltaTrabajador />} />
         <Route path="trabajadores/:id" element={<DetalleTrabajador />} />
         <Route path="trabajadores/:id/editar" element={<EditarTrabajador />} />
+
+        <Route path="perfil" element={<Perfil />} />
 
         <Route path="incidencias" element={<Incidencias />} />
 

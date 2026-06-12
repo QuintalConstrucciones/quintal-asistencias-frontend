@@ -1,12 +1,13 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Search, Eye, Pencil, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
+import { Search, Eye, Pencil, ChevronLeft, ChevronRight, Plus, UserX } from 'lucide-react'
 import { trabajadorService } from '@/services/trabajador.service'
 import { categoriaService, turnoService } from '@/services/configuracion.service'
+import DarDeBajaModal from '@/pages/trabajadores/DarDeBajaModal'
 import type { TrabajadorListItem } from '@/types/trabajador'
 import type { Categoria, Turno } from '@/types/configuracion'
 
-const PER_PAGE = 80
+const PER_PAGE = 25
 
 export default function Trabajadores() {
   const navigate = useNavigate()
@@ -19,6 +20,8 @@ export default function Trabajadores() {
 
   const [categorias, setCategorias] = useState<Categoria[]>([])
   const [turnos, setTurnos] = useState<Turno[]>([])
+
+  const [bajaTarget, setBajaTarget] = useState<{ id: number; nombre: string } | null>(null)
 
   const [buscar, setBuscar] = useState('')
   const [buscarInput, setBuscarInput] = useState('')
@@ -61,7 +64,7 @@ export default function Trabajadores() {
       .then(({ data }) => setCategorias(data))
       .catch(() => {})
     turnoService
-      .listar()
+      .listar({ incluirDescanso: false })
       .then(({ data }) => setTurnos(data))
       .catch(() => {})
   }, [])
@@ -98,7 +101,7 @@ export default function Trabajadores() {
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
           <input
             type="text"
-            placeholder="Buscar por nombre, núm. empleado o CURP"
+            placeholder="Buscar por nombre o número"
             value={buscarInput}
             onChange={(e) => setBuscarInput(e.target.value)}
             onKeyDown={handleBuscarKeyDown}
@@ -249,18 +252,27 @@ export default function Trabajadores() {
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => navigate(`/trabajadores/${t.trabajador_id}`)}
-                          className="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors"
+                          className="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors cursor-pointer"
                           title="Ver detalle"
                         >
                           <Eye size={14} />
                         </button>
                         <button
                           onClick={() => navigate(`/trabajadores/${t.trabajador_id}/editar`)}
-                          className="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors"
+                          className="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors cursor-pointer"
                           title="Editar"
                         >
                           <Pencil size={14} />
                         </button>
+                        {t.activo === 1 && (
+                          <button
+                            onClick={() => setBajaTarget({ id: t.trabajador_id, nombre: t.nombre })}
+                            className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors cursor-pointer"
+                            title="Dar de baja"
+                          >
+                            <UserX size={14} />
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -319,6 +331,18 @@ export default function Trabajadores() {
           </div>
         )}
       </div>
+
+      {bajaTarget && (
+        <DarDeBajaModal
+          trabajadorId={bajaTarget.id}
+          nombreCompleto={bajaTarget.nombre}
+          onClose={() => setBajaTarget(null)}
+          onDadoDeBaja={() => {
+            setBajaTarget(null)
+            void fetchTrabajadores()
+          }}
+        />
+      )}
     </div>
   )
 }

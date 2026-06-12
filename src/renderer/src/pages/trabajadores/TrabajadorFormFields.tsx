@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Plus, Trash2, Clock, X } from 'lucide-react'
+import { Plus, Trash2, Moon, X } from 'lucide-react'
 import type { TrabajadorFormData, TurnoExcepcion } from '@/types/trabajador'
 import type { Categoria, Turno } from '@/types/configuracion'
 import { DIAS_SEMANA, DIAS_OPCIONES, turnoLabel } from '@/utils/trabajador'
@@ -181,7 +181,7 @@ export function InformacionLaboralFields({
             className={`${inputClass} cursor-pointer ${inputBorder(errors.turno_default_id)}`}
           >
             <option value="">— Seleccionar —</option>
-            {turnos.map((t) => (
+            {turnos.filter((t) => t.turno_id !== 1).map((t) => (
               <option key={t.turno_id} value={t.turno_id}>
                 {turnoLabel(t)}
               </option>
@@ -236,7 +236,7 @@ function ExcepcionRow({ exc, onEliminar }: { exc: TurnoExcepcion; onEliminar: ()
             : 'border-gray-300 text-gray-700 bg-white'
         }`}
       >
-        {esDescanso && <Clock size={11} />}
+        {esDescanso && <Moon size={11} />}
         {exc.turno}
       </span>
       <span className="flex-1 text-right text-xs font-mono text-gray-500">

@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from 'react-router-dom'
+import { NavLink, useNavigate, useLocation } from 'react-router-dom'
 import Quintal from '@/assets/quintal_icon.png'
 import {
   ClipboardCheck,
@@ -6,7 +6,7 @@ import {
   Users,
   BarChart2,
   Settings,
-  LogOut
+  LogOut,
 } from 'lucide-react'
 
 const navItems = [
@@ -29,6 +29,7 @@ const navItems = [
 
 export default function Sidebar() {
   const navigate = useNavigate()
+  const location = useLocation()
   const usuario = JSON.parse(localStorage.getItem('usuario') || '{}')
 
   const initials = usuario.nombre
@@ -39,12 +40,6 @@ export default function Sidebar() {
         .substring(0, 2)
         .toUpperCase()
     : 'U'
-
-  const handleLogout = () => {
-    localStorage.removeItem('token')
-    localStorage.removeItem('usuario')
-    navigate('/login')
-  }
 
   return (
     <aside className="w-52 bg-[#0F0101] text-white flex flex-col shrink-0">
@@ -92,16 +87,28 @@ export default function Sidebar() {
       {/* User */}
       <div className="px-3 py-3 border-t border-white/10">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-[#C2703E]/20 text-[#C2703E] flex items-center justify-center text-[11px] font-bold shrink-0">
-            {initials}
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-[13px] text-white truncate">{usuario.nombre || 'Usuario'}</p>
-            <p className="text-[11px] text-gray-400 truncate">{usuario.rol || 'Sin rol'}</p>
-          </div>
           <button
-            onClick={handleLogout}
-            className="text-gray-300 hover:text-white transition-colors shrink-0"
+            onClick={() => navigate('/perfil')}
+            className={`flex-1 flex items-center gap-2.5 rounded-md px-2 py-1.5 min-w-0 transition-colors cursor-pointer ${
+              location.pathname === '/perfil' ? 'bg-white/10' : 'hover:bg-white/5'
+            }`}
+            title="Ver perfil"
+          >
+            <div className="w-8 h-8 rounded-full bg-[#C2703E]/20 text-[#C2703E] flex items-center justify-center text-[11px] font-bold shrink-0">
+              {initials}
+            </div>
+            <div className="flex-1 min-w-0 text-left">
+              <p className="text-[13px] text-white truncate">{usuario.nombre || 'Usuario'}</p>
+              <p className="text-[11px] text-gray-400 truncate">{usuario.rol || 'Sin rol'}</p>
+            </div>
+          </button>
+          <button
+            onClick={() => {
+              localStorage.removeItem('token')
+              localStorage.removeItem('usuario')
+              navigate('/login')
+            }}
+            className="text-gray-400 hover:text-white transition-colors shrink-0 cursor-pointer"
             title="Cerrar sesión"
           >
             <LogOut size={14} />

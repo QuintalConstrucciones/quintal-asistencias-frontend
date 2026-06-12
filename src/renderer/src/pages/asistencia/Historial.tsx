@@ -1,22 +1,24 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { Eye } from 'lucide-react'
 import { importacionService } from '@/services/importacion.service'
 import type { ImportacionHistorialItem } from '@/types/importacion'
 
 export default function Historial() {
   const navigate = useNavigate()
+  const location = useLocation()
   const [items, setItems] = useState<ImportacionHistorialItem[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
   useEffect(() => {
+    setLoading(true)
     importacionService
       .getHistorial()
       .then(({ data }) => setItems(data))
       .catch(() => setError('Error al cargar el historial de importaciones'))
       .finally(() => setLoading(false))
-  }, [])
+  }, [location.key])
 
   return (
     <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
@@ -45,7 +47,7 @@ export default function Historial() {
                 Procesados
               </th>
               <th className="text-right text-xs font-semibold text-gray-600 uppercase tracking-wider px-5 py-3">
-                Errores
+                IDs no registrados
               </th>
               <th className="px-5 py-3 w-12" />
             </tr>
@@ -79,8 +81,8 @@ export default function Historial() {
                     {item.registros_procesados}
                   </td>
                   <td className="px-5 py-3.5 text-right tabular-nums">
-                    {item.errores > 0 ? (
-                      <span className="text-sm font-semibold text-red-600">{item.errores}</span>
+                    {item.ids_no_registrados > 0 ? (
+                      <span className="text-sm font-semibold text-red-600">{item.ids_no_registrados}</span>
                     ) : (
                       <span className="text-sm text-gray-400">—</span>
                     )}

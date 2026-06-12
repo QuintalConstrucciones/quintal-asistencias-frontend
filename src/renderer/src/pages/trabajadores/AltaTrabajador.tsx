@@ -39,7 +39,9 @@ interface AltaPrefill {
 export default function AltaTrabajador() {
   const navigate = useNavigate()
   const location = useLocation()
-  const prefill = (location.state as { altaPrefill?: AltaPrefill } | null)?.altaPrefill
+  const state = location.state as { altaPrefill?: AltaPrefill; importacion_id?: number } | null
+  const prefill = state?.altaPrefill
+  const importacionId = state?.importacion_id ?? null
 
   const [paso, setPaso] = useState<1 | 2>(1)
   const [form, setForm] = useState<TrabajadorFormData>({
@@ -60,7 +62,24 @@ export default function AltaTrabajador() {
       .catch(() => {})
     turnoService
       .listar()
-      .then(({ data }) => setTurnos(data))
+      .then(({ data }) => {
+        setTurnos(data)
+        const descanso = data.find((t) => t.turno_id === 1)
+        if (descanso) {
+          setForm((prev) => ({
+            ...prev,
+            excepciones: [
+              {
+                dia_semana: 0,
+                turno_id: descanso.turno_id,
+                turno: descanso.nombre,
+                hora_entrada: null,
+                hora_salida: null
+              }
+            ]
+          }))
+        }
+      })
       .catch(() => {})
   }, [])
 
@@ -98,7 +117,11 @@ export default function AltaTrabajador() {
     setError('')
     try {
       await trabajadorService.crear(formToPayload(form))
-      navigate('/trabajadores')
+      if (importacionId) {
+        navigate(`/asistencia/importaciones/${importacionId}`)
+      } else {
+        navigate('/trabajadores')
+      }
     } catch (err) {
       setError(mensajeError(err, 'No se pudo registrar al trabajador. Inténtalo de nuevo.'))
       setSaving(false)

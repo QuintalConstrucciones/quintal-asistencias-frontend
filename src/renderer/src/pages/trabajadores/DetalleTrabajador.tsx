@@ -214,50 +214,53 @@ export default function DetalleTrabajador() {
             <div className="p-6">
               {/* ── Datos generales ─────────────────────────────── */}
               {tab === 'general' && (
-                <div className="grid grid-cols-2 gap-8">
+                <div className="grid grid-cols-2 divide-x divide-gray-100">
                   {/* Datos personales */}
-                  <div>
-                    <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
+                  <div className="pr-8">
+                    <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-5">
                       Datos personales
                     </h3>
-                    <dl className="flex flex-col gap-3">
-                      <DataRow label="Nombre completo" value={nombreCompleto} />
-                      <DataRow label="CURP" value={detalle.curp} mono />
-                      <DataRow label="NSS" value={detalle.nss} />
-                      <DataRow
-                        label="Fecha nacimiento"
-                        value={`${detalle.fecha_nacimiento} (${calcularEdad(detalle.fecha_nacimiento)} años)`}
+                    <div className="grid grid-cols-2 gap-x-6 gap-y-5">
+                      <div className="col-span-2">
+                        <DataField label="CURP" value={detalle.curp} mono />
+                      </div>
+                      <DataField label="NSS" value={detalle.nss} />
+                      <DataField
+                        label="Fecha de nacimiento"
+                        value={
+                          detalle.fecha_nacimiento
+                            ? `${detalle.fecha_nacimiento} · ${calcularEdad(detalle.fecha_nacimiento)} años`
+                            : undefined
+                        }
                       />
-                    </dl>
+                    </div>
                   </div>
 
                   {/* Información laboral */}
-                  <div>
-                    <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
+                  <div className="pl-8">
+                    <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-5">
                       Información laboral
                     </h3>
-                    <dl className="flex flex-col gap-3">
-                      <DataRow label="Núm. empleado" value={detalle.numero_empleado} highlight />
-                      <DataRow label="Fecha de ingreso" value={detalle.fecha_ingreso} highlight />
-                      <DataRow label="Categoría / Puesto" value={detalle.categoria} />
-                      <div className="flex items-center justify-between py-1 border-b border-gray-100">
-                        <dt className="text-sm text-quintal">Estado</dt>
-                        <dd>
+                    <div className="grid grid-cols-2 gap-x-6 gap-y-5">
+                      <DataField label="Núm. empleado" value={detalle.numero_empleado} highlight />
+                      <DataField label="Fecha de ingreso" value={detalle.fecha_ingreso} />
+                      <DataField label="Categoría / Puesto" value={detalle.categoria} />
+                      <div className="flex flex-col gap-1">
+                        <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">
+                          Estado
+                        </p>
+                        <span
+                          className={`inline-flex items-center gap-1 self-start text-xs font-medium px-2 py-0.5 rounded-full ${
+                            detalle.activo ? 'bg-green-100 text-green-900' : 'bg-gray-100 text-gray-600'
+                          }`}
+                        >
                           <span
-                            className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${
-                              detalle.activo
-                                ? 'bg-green-100 text-green-900'
-                                : 'bg-gray-100 text-gray-600'
-                            }`}
-                          >
-                            <span
-                              className={`w-1.5 h-1.5 rounded-full ${detalle.activo ? 'bg-green-800' : 'bg-gray-400'}`}
-                            />
-                            {detalle.activo ? 'Activo' : 'Inactivo'}
-                          </span>
-                        </dd>
+                            className={`w-1.5 h-1.5 rounded-full ${detalle.activo ? 'bg-green-800' : 'bg-gray-400'}`}
+                          />
+                          {detalle.activo ? 'Activo' : 'Inactivo'}
+                        </span>
                       </div>
-                    </dl>
+                    </div>
                   </div>
                 </div>
               )}
@@ -514,25 +517,25 @@ export default function DetalleTrabajador() {
   )
 }
 
-function DataRow({
+function DataField({
   label,
   value,
   mono = false,
   highlight = false
 }: {
   label: string
-  value: string
+  value: string | null | undefined
   mono?: boolean
   highlight?: boolean
 }) {
   return (
-    <div className="flex items-center justify-between py-1 border-b border-gray-100">
-      <dt className="text-sm text-quintal">{label}</dt>
-      <dd
-        className={`text-sm ${highlight ? 'font-semibold text-gray-900' : 'font-medium text-gray-800'} ${mono ? 'font-mono text-xs' : ''}`}
+    <div className="flex flex-col gap-1">
+      <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">{label}</p>
+      <p
+        className={`text-sm ${highlight ? 'font-semibold text-quintal' : 'font-medium text-gray-900'} ${mono ? 'font-mono' : ''}`}
       >
         {value || '—'}
-      </dd>
+      </p>
     </div>
   )
 }
