@@ -22,5 +22,13 @@ export const asistenciaService = {
     if (filtros.buscar) params.buscar = filtros.buscar
     const { data } = await api.get('/asistencia/diaria', { params })
     return data
+  },
+
+  async guardarActividad(asistenciaId: number, descripcion: string): Promise<void> {
+    await api.put(`/asistencia/${asistenciaId}/actividad`, { descripcion })
+  },
+
+  async eliminarActividad(asistenciaId: number): Promise<void> {
+    await api.delete(`/asistencia/${asistenciaId}/actividad`)
   }
 }

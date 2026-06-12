@@ -11,7 +11,8 @@ import ImportarTXT from '@/pages/asistencia/ImportarTXT'
 import Historial from '@/pages/asistencia/Historial'
 import DetalleImportacion from '@/pages/asistencia/DetalleImportacion'
 
-import ReporteAsistenciaDiaria from '@/pages/reportes/AsistenciaDiaria'
+import ReportesLayout from '@/pages/reportes/ReportesLayout'
+import ReporteDiario from '@/pages/reportes/AsistenciaDiaria'
 import ReporteSemanal from '@/pages/reportes/ReporteSemanal'
 import RegistroActividades from '@/pages/reportes/RegistroActividades'
 
@@ -55,9 +56,11 @@ export default function AppRouter() {
           <Route path="historial/:id" element={<DetalleImportacion />} />
         </Route>
 
-        <Route path="reportes" element={<ReporteAsistenciaDiaria />} />
-        <Route path="reportes/semanal" element={<ReporteSemanal />} />
-        <Route path="reportes/actividades" element={<RegistroActividades />} />
+        <Route path="reportes" element={<ReportesLayout />}>
+          <Route index element={<ReporteDiario />} />
+          <Route path="semanal" element={<ReporteSemanal />} />
+          <Route path="actividades" element={<RegistroActividades />} />
+        </Route>
 
         <Route path="trabajadores" element={<Trabajadores />} />
         <Route path="trabajadores/nuevo" element={<AltaTrabajador />} />

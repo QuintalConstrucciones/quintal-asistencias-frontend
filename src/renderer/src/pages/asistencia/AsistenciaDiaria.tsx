@@ -1,9 +1,11 @@
 import { useState, useEffect, useCallback } from 'react'
-import { Search, FileText } from 'lucide-react'
+import { Search, FileText, Plus, Pencil, Trash2 } from 'lucide-react'
 import { asistenciaService } from '@/services/asistencia.service'
 import { categoriaService } from '@/services/configuracion.service'
 import type { AsistenciaDiariaItem } from '@/types/asistencia'
 import type { Categoria } from '@/types/configuracion'
+import ActividadModal from '@/pages/asistencia/ActividadModal'
+import EliminarActividadModal from '@/pages/asistencia/EliminarActividadModal'
 
 const PER_PAGE = 100
 
@@ -17,15 +19,29 @@ function formatUltimaActualizacion(fecha: Date): string {
     fecha.getDate() === ahora.getDate() &&
     fecha.getMonth() === ahora.getMonth() &&
     fecha.getFullYear() === ahora.getFullYear()
-  const hora = fecha.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
+  const hora = fecha.toLocaleTimeString('es-MX', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  })
   return mismodia ? `hoy ${hora}` : fecha.toLocaleDateString('es-MX') + ' ' + hora
 }
 
-function estadoBadge(item: AsistenciaDiariaItem): { label: string; dot: string; bg: string; text: string } {
-  if (item.estado === 'falta') return { label: 'Falta', dot: 'bg-red-500', bg: 'bg-red-100', text: 'text-red-700' }
-  if (item.tuvo_retardo) return { label: 'Retardo', dot: 'bg-amber-400', bg: 'bg-amber-100', text: 'text-amber-700' }
-  if (item.estado === 'puntual') return { label: 'Puntual', dot: 'bg-green-600', bg: 'bg-green-100', text: 'text-green-800' }
-  if (item.estado === 'incompleta') return { label: 'Incompleta', dot: 'bg-gray-400', bg: 'bg-gray-100', text: 'text-gray-600' }
+function estadoBadge(item: AsistenciaDiariaItem): {
+  label: string
+  dot: string
+  bg: string
+  text: string
+} {
+  if (item.estado === 'falta')
+    return { label: 'Falta', dot: 'bg-red-500', bg: 'bg-red-100', text: 'text-red-700' }
+  if (item.tuvo_retardo)
+    return { label: 'Retardo', dot: 'bg-amber-400', bg: 'bg-amber-100', text: 'text-amber-700' }
+  if (item.estado === 'puntual')
+    return { label: 'Puntual', dot: 'bg-green-600', bg: 'bg-green-100', text: 'text-green-800' }
+  if (item.estado === 'incompleta')
+    return { label: 'Incompleta', dot: 'bg-gray-400', bg: 'bg-gray-100', text: 'text-gray-600' }
   return { label: item.estado, dot: 'bg-gray-400', bg: 'bg-gray-100', text: 'text-gray-600' }
 }
 
@@ -52,8 +68,14 @@ export default function AsistenciaDiaria() {
 
   const [categorias, setCategorias] = useState<Categoria[]>([])
 
+  const [actividadModal, setActividadModal] = useState<AsistenciaDiariaItem | null>(null)
+  const [eliminarActividad, setEliminarActividad] = useState<AsistenciaDiariaItem | null>(null)
+
   useEffect(() => {
-    categoriaService.listar().then(({ data }) => setCategorias(data)).catch(() => {})
+    categoriaService
+      .listar()
+      .then(({ data }) => setCategorias(data))
+      .catch(() => {})
   }, [])
 
   const fetchData = useCallback(async () => {
@@ -188,19 +210,22 @@ export default function AsistenciaDiaria() {
                 <th className="text-left text-xs font-semibold text-gray-600 uppercase tracking-wider px-4 py-3">
                   Estado
                 </th>
+                <th className="text-left text-xs font-semibold text-gray-600 uppercase tracking-wider px-4 py-3">
+                  Actividad
+                </th>
                 <th className="px-4 py-3 w-12"></th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-12 text-center text-sm text-gray-500">
+                  <td colSpan={9} className="px-4 py-12 text-center text-sm text-gray-500">
                     Cargando...
                   </td>
                 </tr>
               ) : data.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-12 text-center text-sm text-gray-500">
+                  <td colSpan={9} className="px-4 py-12 text-center text-sm text-gray-500">
                     Sin asistencias registradas para esta fecha
                   </td>
                 </tr>
@@ -239,6 +264,40 @@ export default function AsistenciaDiaria() {
                           <span className={`w-1.5 h-1.5 rounded-full ${badge.dot}`} />
                           {badge.label}
                         </span>
+                      </td>
+                      <td className="px-4 py-3">
+                        {item.actividad ? (
+                          <div className="flex items-center gap-1.5">
+                            <span
+                              className="text-sm text-gray-700 truncate max-w-[160px]"
+                              title={item.actividad}
+                            >
+                              {item.actividad}
+                            </span>
+                            <button
+                              onClick={() => setActividadModal(item)}
+                              className="p-1 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors"
+                              title="Editar actividad"
+                            >
+                              <Pencil size={13} />
+                            </button>
+                            <button
+                              onClick={() => setEliminarActividad(item)}
+                              className="p-1 text-gray-400 hover:text-red-600 hover:bg-gray-100 rounded transition-colors"
+                              title="Eliminar actividad"
+                            >
+                              <Trash2 size={13} />
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            onClick={() => setActividadModal(item)}
+                            className="inline-flex items-center gap-1 text-sm font-medium text-quintal hover:text-quintal-dark transition-colors cursor-pointer"
+                          >
+                            <Plus size={14} />
+                            Agregar
+                          </button>
+                        )}
                       </td>
                       <td className="px-4 py-3">
                         <button
@@ -293,6 +352,28 @@ export default function AsistenciaDiaria() {
           </div>
         )}
       </div>
+
+      {/* Modales de actividad */}
+      {actividadModal && (
+        <ActividadModal
+          item={actividadModal}
+          onClose={() => setActividadModal(null)}
+          onSaved={() => {
+            setActividadModal(null)
+            void fetchData()
+          }}
+        />
+      )}
+      {eliminarActividad && (
+        <EliminarActividadModal
+          item={eliminarActividad}
+          onClose={() => setEliminarActividad(null)}
+          onDeleted={() => {
+            setEliminarActividad(null)
+            void fetchData()
+          }}
+        />
+      )}
     </div>
   )
 }

@@ -16,6 +16,7 @@ export interface Asistencia {
 }
 
 export interface AsistenciaDiariaItem {
+  asistencia_id: number
   id_empleado: number
   numero_empleado: string
   nombre: string
@@ -26,6 +27,7 @@ export interface AsistenciaDiariaItem {
   estado: string
   tuvo_retardo: number
   salio_antes: number
+  actividad: string | null
 }
 
 export interface AsistenciaDiariaResponse {

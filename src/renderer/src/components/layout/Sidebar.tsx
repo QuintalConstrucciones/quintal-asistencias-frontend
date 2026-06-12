@@ -1,7 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom'
 import Quintal from '@/assets/quintal_icon.png'
 import {
-  LayoutDashboard,
   ClipboardCheck,
   AlertTriangle,
   Users,
@@ -14,7 +13,6 @@ const navItems = [
   {
     section: 'OPERACIÓN',
     items: [
-      { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
       { label: 'Asistencia', path: '/asistencia', icon: ClipboardCheck },
       { label: 'Incidencias', path: '/incidencias', icon: AlertTriangle }
     ]
