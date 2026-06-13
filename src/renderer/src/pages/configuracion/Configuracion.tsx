@@ -21,7 +21,7 @@ export default function Configuracion() {
             key={tab.path}
             to={tab.path}
             className={({ isActive }) =>
-              `pb-2.5 text-sm font-medium border-b-2 transition-colors ${
+              `pb-2.5 text-sm font-medium border-b-2 transition-colors cursor-pointer ${
                 isActive ? 'border-quintal text-quintal' : 'border-transparent text-gray-600'
               }`
             }

@@ -22,8 +22,12 @@ export const categoriaService = {
 }
 
 export const turnoService = {
-  async listar(): Promise<{ total: number; data: Turno[] }> {
-    const { data } = await api.get('/turnos')
+  async listar(
+    opts: { incluirDescanso?: boolean } = {}
+  ): Promise<{ total: number; data: Turno[] }> {
+    const params: Record<string, unknown> = {}
+    if (opts.incluirDescanso === false) params.incluir_descanso = false
+    const { data } = await api.get('/turnos', { params })
     return data
   },
 

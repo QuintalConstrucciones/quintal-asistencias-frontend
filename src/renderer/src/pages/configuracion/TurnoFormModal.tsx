@@ -65,7 +65,7 @@ export default function TurnoFormModal({ turno, onClose, onSaved }: TurnoFormMod
           <h3 className="text-lg font-semibold text-gray-900">
             {turno ? 'Editar turno' : 'Nuevo turno de trabajo'}
           </h3>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
+          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 cursor-pointer">
             <X size={18} />
           </button>
         </div>

@@ -7,12 +7,12 @@ const routeTitles: Record<string, string> = {
   '/trabajadores': 'Trabajadores',
   '/reportes': 'Reportes',
   '/configuracion/categorias': 'Configuración',
-  '/dashboard': 'Dashboard'
+  '/perfil': 'Mi perfil'
 }
 
 export default function Header() {
   const location = useLocation()
-  const title = routeTitles[location.pathname] || 'Dashboard'
+  const title = routeTitles[location.pathname] || 'Asistencia'
 
   const today = new Date()
 
