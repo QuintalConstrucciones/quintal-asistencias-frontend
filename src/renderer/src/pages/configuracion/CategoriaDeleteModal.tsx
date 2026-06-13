@@ -39,7 +39,7 @@ export default function CategoriaDeleteModal({
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
       <div className="bg-white rounded-xl shadow-lg w-full max-w-sm p-6">
         <h3 className="text-lg font-semibold text-gray-900 mb-2">Eliminar categoría</h3>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-gray-500 break-words">
           ¿Eliminar la categoría <strong>{categoria.nombre}</strong>?
         </p>
         {categoria.trabajadores && categoria.trabajadores > 0 ? (

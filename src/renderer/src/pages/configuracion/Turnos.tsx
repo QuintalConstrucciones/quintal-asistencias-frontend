@@ -103,19 +103,19 @@ export default function Turnos() {
       {loading ? (
         <div className="px-6 py-12 text-center text-sm text-gray-600">Cargando...</div>
       ) : (
-        <table className="w-full">
+        <table className="w-full table-fixed">
           <thead className="bg-gray-50">
             <tr className="border-b border-gray-200">
-              <th className="text-left text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3">
+              <th className="text-left text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3 w-[44%]">
                 Turno
               </th>
-              <th className="text-left text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3">
+              <th className="text-left text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3 w-[18%]">
                 Hora entrada
               </th>
-              <th className="text-left text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3">
+              <th className="text-left text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3 w-[18%]">
                 Hora salida
               </th>
-              <th className="text-right text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3">
+              <th className="text-right text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3 w-[12%]">
                 Asignados
               </th>
               <th className="px-6 py-3 w-20"></th>
@@ -132,13 +132,15 @@ export default function Turnos() {
                   }`}
                 >
                   <td className="px-6 py-3.5">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-gray-900">{turno.nombre}</span>
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="text-sm font-medium text-gray-900 break-words min-w-0">
+                        {turno.nombre}
+                      </span>
                       {turno.cruza_medianoche === 1 && (
-                        <Moon size={12} className="text-indigo-400" />
+                        <Moon size={12} className="text-indigo-400 shrink-0" />
                       )}
                       {esDescanso && (
-                        <span className="text-[10px] text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded font-medium">
+                        <span className="text-[10px] text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded font-medium shrink-0">
                           sistema
                         </span>
                       )}
