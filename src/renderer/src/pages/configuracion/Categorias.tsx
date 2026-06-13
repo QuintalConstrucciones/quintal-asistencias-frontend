@@ -104,19 +104,19 @@ export default function Categorias() {
       {loading ? (
         <div className="px-6 py-12 text-center text-sm text-gray-600">Cargando...</div>
       ) : (
-        <table className="w-full">
+        <table className="w-full table-fixed">
           <thead className="bg-gray-50">
             <tr className="border-b border-gray-200">
-              <th className="text-left text-xs font-semibold text-gray-560 uppercase tracking-wider px-6 py-3">
+              <th className="text-left text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3 w-[22%]">
                 Categoría
               </th>
-              <th className="text-left text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3">
+              <th className="text-left text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3 w-[42%]">
                 Descripción
               </th>
-              <th className="text-right text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3">
+              <th className="text-right text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3 w-[12%]">
                 Asignados
               </th>
-              <th className="text-left text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3">
+              <th className="text-left text-xs font-semibold text-gray-600 uppercase tracking-wider px-6 py-3 w-[14%]">
                 Estado
               </th>
               <th className="px-6 py-3 w-20"></th>
@@ -128,10 +128,10 @@ export default function Categorias() {
                 key={categoria.categoria_id}
                 className="border-b border-gray-200 hover:bg-gray-50/50 transition-colors"
               >
-                <td className="px-6 py-3.5 text-sm font-medium text-gray-900">
+                <td className="px-6 py-3.5 text-sm font-medium text-gray-900 break-words">
                   {categoria.nombre}
                 </td>
-                <td className="px-6 py-3.5 text-sm text-gray-600">
+                <td className="px-6 py-3.5 text-sm text-gray-600 break-words">
                   {categoria.descripcion || '—'}
                 </td>
                 <td className="px-6 py-3.5 text-sm text-gray-700 text-right">
