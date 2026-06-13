@@ -12,7 +12,7 @@ export const incidenciaService = {
   async listar(filtros: IncidenciaFiltros = {}): Promise<IncidenciaListResponse> {
     const params: Record<string, unknown> = {
       page: filtros.page ?? 1,
-      per_page: filtros.per_page ?? 50
+      per_page: filtros.per_page ?? 25
     }
     if (filtros.buscar) params.buscar = filtros.buscar
     if (filtros.tipo) params.tipo = filtros.tipo

@@ -18,26 +18,44 @@ const SIMBOLOGIA = [
   { label: 'Retardo', dot: 'bg-amber-500' },
   { label: 'Falta', dot: 'bg-red-500' },
   { label: 'Incompleta', dot: 'bg-gray-400' },
-  { label: 'Salida ant.', dot: 'bg-sky-500' }
+  { label: 'Salida antes', dot: 'bg-sky-500' }
 ]
 
-function estadoBadge(item: AsistenciaDiariaItem): {
+interface EstadoBadge {
   label: string
   bg: string
   text: string
   dot: string
-} {
+}
+
+// Los flags de asistencia son independientes: un trabajador puede ser puntual
+// y a la vez salir antes, llegar con retardo y salir antes, etc. Por eso se
+// devuelve una lista de badges en lugar de uno solo con prioridad.
+function estadoBadges(item: AsistenciaDiariaItem): EstadoBadge[] {
+  // Falta: caso terminal, no se combina con otros estados.
   if (item.estado === 'falta')
-    return { label: 'Falta', bg: 'bg-red-100', text: 'text-red-700', dot: 'bg-red-500' }
+    return [{ label: 'Falta', bg: 'bg-red-100', text: 'text-red-700', dot: 'bg-red-500' }]
+
+  const badges: EstadoBadge[] = []
+
+  // Estado de entrada: retardo o puntual.
   if (item.tuvo_retardo)
-    return { label: 'Retardo', bg: 'bg-amber-100', text: 'text-amber-700', dot: 'bg-amber-500' }
+    badges.push({ label: 'Retardo', bg: 'bg-amber-100', text: 'text-amber-700', dot: 'bg-amber-500' })
+  else if (item.estado === 'puntual')
+    badges.push({ label: 'Puntual', bg: 'bg-green-100', text: 'text-green-800', dot: 'bg-green-600' })
+
+  // Estado de salida: salió antes (flag independiente de la entrada).
   if (item.salio_antes)
-    return { label: 'Salió antes', bg: 'bg-sky-100', text: 'text-sky-700', dot: 'bg-sky-500' }
-  if (item.estado === 'puntual')
-    return { label: 'Puntual', bg: 'bg-green-100', text: 'text-green-800', dot: 'bg-green-600' }
+    badges.push({ label: 'Salió antes', bg: 'bg-sky-100', text: 'text-sky-700', dot: 'bg-sky-500' })
+
+  // Incompleta: falta registrar una de las checadas.
   if (item.estado === 'incompleta')
-    return { label: 'Incompleta', bg: 'bg-gray-100', text: 'text-gray-600', dot: 'bg-gray-400' }
-  return { label: item.estado, bg: 'bg-gray-100', text: 'text-gray-600', dot: 'bg-gray-400' }
+    badges.push({ label: 'Incompleta', bg: 'bg-gray-100', text: 'text-gray-600', dot: 'bg-gray-400' })
+
+  if (badges.length === 0)
+    badges.push({ label: item.estado, bg: 'bg-gray-100', text: 'text-gray-600', dot: 'bg-gray-400' })
+
+  return badges
 }
 
 export default function ReporteDiario() {
@@ -179,7 +197,7 @@ export default function ReporteDiario() {
                 </tr>
               ) : (
                 data.map((item) => {
-                  const badge = estadoBadge(item)
+                  const badges = estadoBadges(item)
                   return (
                     <tr
                       key={item.asistencia_id}
@@ -203,12 +221,17 @@ export default function ReporteDiario() {
                         {item.salida_real ?? '—'}
                       </td>
                       <td className="px-4 py-3">
-                        <span
-                          className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${badge.bg} ${badge.text}`}
-                        >
-                          <span className={`w-1.5 h-1.5 rounded-full ${badge.dot}`} />
-                          {badge.label}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-1">
+                          {badges.map((badge) => (
+                            <span
+                              key={badge.label}
+                              className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${badge.bg} ${badge.text}`}
+                            >
+                              <span className={`w-1.5 h-1.5 rounded-full ${badge.dot}`} />
+                              {badge.label}
+                            </span>
+                          ))}
+                        </div>
                       </td>
                     </tr>
                   )

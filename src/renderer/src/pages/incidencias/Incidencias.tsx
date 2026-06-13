@@ -77,7 +77,7 @@ export default function Incidencias() {
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
           <input
             type="text"
-            placeholder="Buscar por trabajador o ID..."
+            placeholder="Buscar por nombre o número"
             value={buscarInput}
             onChange={(e) => setBuscarInput(e.target.value)}
             onKeyDown={handleBuscarKeyDown}

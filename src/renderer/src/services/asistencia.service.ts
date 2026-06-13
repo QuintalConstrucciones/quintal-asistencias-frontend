@@ -14,7 +14,7 @@ export const asistenciaService = {
   async getDiaria(filtros: AsistenciaDiariaFiltros = {}): Promise<AsistenciaDiariaResponse> {
     const params: Record<string, unknown> = {
       page: filtros.page ?? 1,
-      per_page: filtros.per_page ?? 100
+      per_page: filtros.per_page ?? 25
     }
     if (filtros.fecha) params.fecha = filtros.fecha
     if (filtros.estado && filtros.estado !== 'todos') params.estado = filtros.estado

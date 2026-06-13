@@ -47,7 +47,7 @@ export const trabajadorService = {
     return data
   },
 
-  async getAsistencia(id: number, page = 1, per_page = 20): Promise<TrabajadorAsistenciaResponse> {
+  async getAsistencia(id: number, page = 1, per_page = 25): Promise<TrabajadorAsistenciaResponse> {
     const { data } = await api.get(`/trabajadores/${id}/asistencia`, {
       params: { page, per_page }
     })
@@ -57,7 +57,7 @@ export const trabajadorService = {
   async getIncidencias(
     id: number,
     page = 1,
-    per_page = 20
+    per_page = 25
   ): Promise<TrabajadorIncidenciasResponse> {
     const { data } = await api.get(`/trabajadores/${id}/incidencias`, {
       params: { page, per_page }

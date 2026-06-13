@@ -70,7 +70,14 @@ export default function EditarTrabajador() {
   useEffect(() => {
     trabajadorService
       .getDetalle(trabajadorId)
-      .then((d) => setForm(detalleAForm(d)))
+      .then((d) => {
+        // Un trabajador dado de baja es de solo lectura: no se puede editar.
+        if (d.activo !== 1) {
+          setLoadError('Este trabajador está dado de baja y no puede editarse.')
+          return
+        }
+        setForm(detalleAForm(d))
+      })
       .catch(() => setLoadError('No se pudo cargar la información del trabajador.'))
       .finally(() => setLoading(false))
   }, [trabajadorId])

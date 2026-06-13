@@ -52,4 +52,4 @@ export const BADGE_STYLES: Record<string, string> = {
 }
 
 /** Orden de la leyenda de simbología. */
-export const BADGE_ORDEN = ['A', 'R', 'PS', 'I', 'AT', 'J', 'F', 'S', 'D'] as const
+export const BADGE_ORDEN = ['A', 'R', 'PS', 'I', 'AT', 'J', 'F', 'S', 'IC', 'D'] as const

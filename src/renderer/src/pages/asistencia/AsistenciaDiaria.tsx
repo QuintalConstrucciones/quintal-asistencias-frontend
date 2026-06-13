@@ -29,21 +29,41 @@ function formatUltimaActualizacion(fecha: Date): string {
   return mismodia ? `hoy ${hora}` : fecha.toLocaleDateString('es-MX') + ' ' + hora
 }
 
-function estadoBadge(item: AsistenciaDiariaItem): {
+interface EstadoBadge {
   label: string
   dot: string
   bg: string
   text: string
-} {
+}
+
+// Los flags de asistencia son independientes: un trabajador puede ser puntual
+// y a la vez salir antes, llegar con retardo y salir antes, etc. Por eso se
+// devuelve una lista de badges en lugar de uno solo con prioridad.
+function estadoBadges(item: AsistenciaDiariaItem): EstadoBadge[] {
+  // Falta: caso terminal, no se combina con otros estados.
   if (item.estado === 'falta')
-    return { label: 'Falta', dot: 'bg-red-500', bg: 'bg-red-100', text: 'text-red-700' }
+    return [{ label: 'Falta', dot: 'bg-red-500', bg: 'bg-red-100', text: 'text-red-700' }]
+
+  const badges: EstadoBadge[] = []
+
+  // Estado de entrada: retardo o puntual.
   if (item.tuvo_retardo)
-    return { label: 'Retardo', dot: 'bg-amber-400', bg: 'bg-amber-100', text: 'text-amber-700' }
-  if (item.estado === 'puntual')
-    return { label: 'Puntual', dot: 'bg-green-600', bg: 'bg-green-100', text: 'text-green-800' }
+    badges.push({ label: 'Retardo', dot: 'bg-amber-400', bg: 'bg-amber-100', text: 'text-amber-700' })
+  else if (item.estado === 'puntual')
+    badges.push({ label: 'Puntual', dot: 'bg-green-600', bg: 'bg-green-100', text: 'text-green-800' })
+
+  // Estado de salida: salió antes (flag independiente de la entrada).
+  if (item.salio_antes)
+    badges.push({ label: 'Salió antes', dot: 'bg-sky-500', bg: 'bg-sky-100', text: 'text-sky-700' })
+
+  // Incompleta: falta registrar una de las checadas.
   if (item.estado === 'incompleta')
-    return { label: 'Incompleta', dot: 'bg-gray-400', bg: 'bg-gray-100', text: 'text-gray-600' }
-  return { label: item.estado, dot: 'bg-gray-400', bg: 'bg-gray-100', text: 'text-gray-600' }
+    badges.push({ label: 'Incompleta', dot: 'bg-gray-400', bg: 'bg-gray-100', text: 'text-gray-600' })
+
+  if (badges.length === 0)
+    badges.push({ label: item.estado, dot: 'bg-gray-400', bg: 'bg-gray-100', text: 'text-gray-600' })
+
+  return badges
 }
 
 const ESTADOS = [
@@ -233,7 +253,7 @@ export default function AsistenciaDiaria() {
                 </tr>
               ) : (
                 data.map((item) => {
-                  const badge = estadoBadge(item)
+                  const badges = estadoBadges(item)
                   return (
                     <tr
                       key={item.id_empleado}
@@ -260,12 +280,17 @@ export default function AsistenciaDiaria() {
                         {item.salida_real ?? '—'}
                       </td>
                       <td className="px-4 py-3">
-                        <span
-                          className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${badge.bg} ${badge.text}`}
-                        >
-                          <span className={`w-1.5 h-1.5 rounded-full ${badge.dot}`} />
-                          {badge.label}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-1">
+                          {badges.map((badge) => (
+                            <span
+                              key={badge.label}
+                              className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${badge.bg} ${badge.text}`}
+                            >
+                              <span className={`w-1.5 h-1.5 rounded-full ${badge.dot}`} />
+                              {badge.label}
+                            </span>
+                          ))}
+                        </div>
                       </td>
                       <td className="px-4 py-3">
                         {item.actividad ? (
