@@ -257,13 +257,15 @@ export default function Trabajadores() {
                         >
                           <Eye size={14} />
                         </button>
-                        <button
-                          onClick={() => navigate(`/trabajadores/${t.trabajador_id}/editar`)}
-                          className="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors cursor-pointer"
-                          title="Editar"
-                        >
-                          <Pencil size={14} />
-                        </button>
+                        {t.activo === 1 && (
+                          <button
+                            onClick={() => navigate(`/trabajadores/${t.trabajador_id}/editar`)}
+                            className="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors cursor-pointer"
+                            title="Editar"
+                          >
+                            <Pencil size={14} />
+                          </button>
+                        )}
                         {t.activo === 1 && (
                           <button
                             onClick={() => setBajaTarget({ id: t.trabajador_id, nombre: t.nombre })}

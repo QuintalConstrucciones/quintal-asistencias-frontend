@@ -181,7 +181,7 @@ export function InformacionLaboralFields({
             className={`${inputClass} cursor-pointer ${inputBorder(errors.turno_default_id)}`}
           >
             <option value="">— Seleccionar —</option>
-            {turnos.filter((t) => t.turno_id !== 1).map((t) => (
+            {turnos.map((t) => (
               <option key={t.turno_id} value={t.turno_id}>
                 {turnoLabel(t)}
               </option>

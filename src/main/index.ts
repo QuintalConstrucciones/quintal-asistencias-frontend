@@ -10,7 +10,9 @@ function createWindow(): void {
     height: 670,
     show: false,
     autoHideMenuBar: true,
-    ...(process.platform === 'linux' ? { icon } : {}),
+    // En macOS el icono de la ventana se ignora (usa el .icns del dock);
+    // en Windows y Linux se toma este PNG para la barra de tareas/ventana.
+    icon,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false

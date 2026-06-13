@@ -43,7 +43,7 @@ export default function Login() {
         <div className="flex items-center gap-3 mb-8 justify-center">
           <img src={Quintal} alt="Quintal Logo" className="w-12 h-12" />
           <div>
-            <p className="text-lg font-semibold text-gray-800">Quintal Construcciones</p>
+            <p className="text-lg font-semibold text-gray-800">Casas Quintal</p>
             <p className="text-sm text-gray-500">Sistema de control de personal</p>
           </div>
         </div>

@@ -48,8 +48,8 @@ export default function Sidebar() {
         <div className="flex items-center gap-2.5">
           <img src={Quintal} alt="Quintal Logo" className="w-8 h-8" />
           <div>
-            <p className="text-sm font-semibold leading-tight">Quintal</p>
-            <p className="text-[11px] text-gray-300 uppercase tracking-wider">Construcciones</p>
+            <p className="text-sm font-semibold leading-tight">Casas</p>
+            <p className="text-[11px] text-gray-300 uppercase tracking-wider">Quintal</p>
           </div>
         </div>
       </div>

@@ -172,25 +172,26 @@ export default function DetalleTrabajador() {
                 </div>
               </div>
 
-              {/* Acciones */}
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => navigate(`/trabajadores/${trabajadorId}/editar`)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
-                  title="Editar"
-                >
-                  <Pencil size={14} />
-                  Editar
-                </button>
-                {detalle.activo === 1 && (
+              {/* Acciones: solo disponibles para trabajadores activos.
+                  Un trabajador dado de baja es de solo lectura. */}
+              {detalle.activo === 1 && (
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => navigate(`/trabajadores/${trabajadorId}/editar`)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
+                    title="Editar"
+                  >
+                    <Pencil size={14} />
+                    Editar
+                  </button>
                   <button
                     onClick={() => setShowBajaModal(true)}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium border border-red-300 text-red-600 rounded-lg hover:bg-red-50 transition-colors cursor-pointer"
                   >
                     Dar de baja
                   </button>
-                )}
-              </div>
+                </div>
+              )}
             </div>
 
             {/* Tabs */}
