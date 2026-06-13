@@ -100,7 +100,7 @@ export default function DetalleImportacion() {
           icon={<Timer {...iconProps} />}
           label="Tiempo de proceso"
           value={`${detalle.tiempo_proceso}s`}
-          sub="RNF-3 cumplido"
+          sub="tiempo de procesamiento"
         />
       </div>
 

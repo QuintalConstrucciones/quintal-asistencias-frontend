@@ -6,8 +6,9 @@ import type { AsistenciaDiariaItem } from '@/types/asistencia'
 import type { Categoria } from '@/types/configuracion'
 import ActividadModal from '@/pages/asistencia/ActividadModal'
 import EliminarActividadModal from '@/pages/asistencia/EliminarActividadModal'
+import RegistrarIncidenciaModal from '@/pages/asistencia/RegistrarIncidenciaModal'
 
-const PER_PAGE = 100
+const PER_PAGE = 25
 
 function hoy(): string {
   return new Date().toISOString().split('T')[0]
@@ -70,6 +71,7 @@ export default function AsistenciaDiaria() {
 
   const [actividadModal, setActividadModal] = useState<AsistenciaDiariaItem | null>(null)
   const [eliminarActividad, setEliminarActividad] = useState<AsistenciaDiariaItem | null>(null)
+  const [incidenciaModal, setIncidenciaModal] = useState<AsistenciaDiariaItem | null>(null)
 
   useEffect(() => {
     categoriaService
@@ -301,8 +303,9 @@ export default function AsistenciaDiaria() {
                       </td>
                       <td className="px-4 py-3">
                         <button
+                          onClick={() => setIncidenciaModal(item)}
                           className="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded transition-colors"
-                          title="Ver incidencia"
+                          title="Registrar incidencia"
                         >
                           <FileText size={14} />
                         </button>
@@ -370,6 +373,17 @@ export default function AsistenciaDiaria() {
           onClose={() => setEliminarActividad(null)}
           onDeleted={() => {
             setEliminarActividad(null)
+            void fetchData()
+          }}
+        />
+      )}
+      {incidenciaModal && (
+        <RegistrarIncidenciaModal
+          item={incidenciaModal}
+          fecha={fecha}
+          onClose={() => setIncidenciaModal(null)}
+          onSaved={() => {
+            setIncidenciaModal(null)
             void fetchData()
           }}
         />

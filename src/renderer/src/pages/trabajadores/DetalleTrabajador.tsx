@@ -420,7 +420,7 @@ export default function DetalleTrabajador() {
                       <PaginacionSimple
                         total={totalAsistencia}
                         page={pageAsistencia}
-                        perPage={20}
+                        perPage={25}
                         onPageChange={setPageAsistencia}
                       />
                     </>
@@ -492,7 +492,7 @@ export default function DetalleTrabajador() {
                       <PaginacionSimple
                         total={totalIncidencias}
                         page={pageIncidencias}
-                        perPage={20}
+                        perPage={25}
                         onPageChange={setPageIncidencias}
                       />
                     </>

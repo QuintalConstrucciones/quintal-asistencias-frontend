@@ -11,7 +11,7 @@ import { infoPeriodo } from '@/utils/periodo'
 import EditarIncidenciaModal from '@/pages/incidencias/EditarIncidenciaModal'
 import EliminarIncidenciaModal from '@/pages/incidencias/EliminarIncidenciaModal'
 
-const PER_PAGE = 50
+const PER_PAGE = 25
 
 export default function Incidencias() {
   const [items, setItems] = useState<IncidenciaListItem[]>([])

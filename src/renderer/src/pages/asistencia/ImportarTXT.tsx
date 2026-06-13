@@ -211,9 +211,10 @@ export default function ImportarTXT() {
               <div className="text-xs text-blue-900">
                 <p className="font-semibold">Cómo funciona la importación</p>
                 <p className="text-blue-800 mt-0.5">
-                  Al confirmar, el sistema lo procesa y guarda en menos de 2 segundos: descarta
-                  duplicadas (menos de 30 s entre sí), clasifica cada registro como puntual /
-                  retardo / falta y alerta sobre IDs no registrados.
+                  Al confirmar, el sistema procesa y guarda cada registro: descarta duplicados
+                  (una entrada y una salida por trabajador por día), clasifica cada registro como
+                  puntual / retardo / falta y alerta sobre IDs no registrados. Si reimportas el
+                  mismo archivo, solo se procesan los registros nuevos.
                 </p>
               </div>
             </div>

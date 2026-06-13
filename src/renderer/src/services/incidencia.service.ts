@@ -1,5 +1,5 @@
 import api from '@/services/api'
-import type { IncidenciaListResponse, IncidenciaUpdatePayload } from '@/types/incidencia'
+import type { IncidenciaListResponse, IncidenciaUpdatePayload, TipoIncidencia } from '@/types/incidencia'
 
 export interface IncidenciaFiltros {
   buscar?: string
@@ -26,5 +26,9 @@ export const incidenciaService = {
 
   async eliminar(folio: string): Promise<void> {
     await api.delete(`/incidencias/${folio}`)
+  },
+
+  async crear(asistencia_id: number, tipo: TipoIncidencia, observaciones: string): Promise<void> {
+    await api.post('/incidencias/create', { asistencia_id, tipo, observaciones })
   }
 }

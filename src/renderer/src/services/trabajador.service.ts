@@ -22,7 +22,7 @@ export const trabajadorService = {
   async listar(filtros: TrabajadorFiltros = {}): Promise<TrabajadorListResponse> {
     const params: Record<string, unknown> = {
       page: filtros.page ?? 1,
-      per_page: filtros.per_page ?? 80
+      per_page: filtros.per_page ?? 25
     }
     if (filtros.buscar) params.buscar = filtros.buscar
     if (filtros.categoria_id != null) params.categoria_id = filtros.categoria_id

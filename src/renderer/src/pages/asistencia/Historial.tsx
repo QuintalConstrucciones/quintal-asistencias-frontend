@@ -77,7 +77,7 @@ export default function Historial() {
                     </button>
                   </td>
                   <td className="px-5 py-3.5 text-sm text-gray-700">{item.importado_por}</td>
-                  <td className="px-5 py-3.5 text-sm font-semibold text-gray-900 text-right tabular-nums">
+                  <td className="px-5 py-3.5 text-sm font-semibold text-green-600 text-right tabular-nums">
                     {item.registros_procesados}
                   </td>
                   <td className="px-5 py-3.5 text-right tabular-nums">

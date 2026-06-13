@@ -7,7 +7,7 @@ import type { Categoria } from '@/types/configuracion'
 import type { FormatoExport } from '@/types/reporte'
 import { useRegistrarExport } from '@/pages/reportes/reportesContext'
 
-const PER_PAGE = 100
+const PER_PAGE = 25
 
 function hoy(): string {
   return new Date().toISOString().split('T')[0]
