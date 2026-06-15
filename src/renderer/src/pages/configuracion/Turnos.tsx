@@ -19,7 +19,7 @@ export default function Turnos() {
 
   const fetchTurnos = async () => {
     try {
-      const { data } = await turnoService.listar()
+      const { data } = await turnoService.listar({ incluirDescanso: false })
       setTurnos(data)
     } catch {
       setError('Error al cargar los turnos')

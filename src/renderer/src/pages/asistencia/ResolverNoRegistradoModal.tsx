@@ -138,7 +138,7 @@ export default function ResolverNoRegistradoModal({
               </p>
               <p className="text-xs text-gray-500 mt-0.5">
                 Las {checadas.length} {checadas.length === 1 ? 'checada' : 'checadas'} se omiten del
-                procesamiento. El descarte queda registrado en la bitácora.
+                procesamiento.
               </p>
             </div>
           </label>
