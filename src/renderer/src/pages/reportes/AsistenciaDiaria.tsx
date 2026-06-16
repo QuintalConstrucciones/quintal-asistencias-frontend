@@ -1,10 +1,8 @@
 import { useState, useEffect, useCallback } from 'react'
-import { asistenciaService } from '@/services/asistencia.service'
 import { reporteService } from '@/services/reporte.service'
 import { categoriaService } from '@/services/configuracion.service'
-import type { AsistenciaDiariaItem } from '@/types/asistencia'
 import type { Categoria } from '@/types/configuracion'
-import type { FormatoExport } from '@/types/reporte'
+import type { FormatoExport, ReporteDiarioItem } from '@/types/reporte'
 import { useRegistrarExport } from '@/pages/reportes/reportesContext'
 
 const PER_PAGE = 25
@@ -18,7 +16,8 @@ const SIMBOLOGIA = [
   { label: 'Retardo', dot: 'bg-amber-500' },
   { label: 'Falta', dot: 'bg-red-500' },
   { label: 'Incompleta', dot: 'bg-gray-400' },
-  { label: 'Salida antes', dot: 'bg-sky-500' }
+  { label: 'Salida antes', dot: 'bg-sky-500' },
+  { label: 'Descanso', dot: 'bg-gray-300' }
 ]
 
 interface EstadoBadge {
@@ -31,18 +30,32 @@ interface EstadoBadge {
 // Los flags de asistencia son independientes: un trabajador puede ser puntual
 // y a la vez salir antes, llegar con retardo y salir antes, etc. Por eso se
 // devuelve una lista de badges en lugar de uno solo con prioridad.
-function estadoBadges(item: AsistenciaDiariaItem): EstadoBadge[] {
+function estadoBadges(item: ReporteDiarioItem): EstadoBadge[] {
   // Falta: caso terminal, no se combina con otros estados.
   if (item.estado === 'falta')
     return [{ label: 'Falta', bg: 'bg-red-100', text: 'text-red-700', dot: 'bg-red-500' }]
+
+  // Descanso: caso terminal (día no laboral para el trabajador).
+  if (item.estado === 'descanso')
+    return [{ label: 'Descanso', bg: 'bg-gray-100', text: 'text-gray-500', dot: 'bg-gray-300' }]
 
   const badges: EstadoBadge[] = []
 
   // Estado de entrada: retardo o puntual.
   if (item.tuvo_retardo)
-    badges.push({ label: 'Retardo', bg: 'bg-amber-100', text: 'text-amber-700', dot: 'bg-amber-500' })
+    badges.push({
+      label: 'Retardo',
+      bg: 'bg-amber-100',
+      text: 'text-amber-700',
+      dot: 'bg-amber-500'
+    })
   else if (item.estado === 'puntual')
-    badges.push({ label: 'Puntual', bg: 'bg-green-100', text: 'text-green-800', dot: 'bg-green-600' })
+    badges.push({
+      label: 'Puntual',
+      bg: 'bg-green-100',
+      text: 'text-green-800',
+      dot: 'bg-green-600'
+    })
 
   // Estado de salida: salió antes (flag independiente de la entrada).
   if (item.salio_antes)
@@ -50,10 +63,20 @@ function estadoBadges(item: AsistenciaDiariaItem): EstadoBadge[] {
 
   // Incompleta: falta registrar una de las checadas.
   if (item.estado === 'incompleta')
-    badges.push({ label: 'Incompleta', bg: 'bg-gray-100', text: 'text-gray-600', dot: 'bg-gray-400' })
+    badges.push({
+      label: 'Incompleta',
+      bg: 'bg-gray-100',
+      text: 'text-gray-600',
+      dot: 'bg-gray-400'
+    })
 
   if (badges.length === 0)
-    badges.push({ label: item.estado, bg: 'bg-gray-100', text: 'text-gray-600', dot: 'bg-gray-400' })
+    badges.push({
+      label: item.estado,
+      bg: 'bg-gray-100',
+      text: 'text-gray-600',
+      dot: 'bg-gray-400'
+    })
 
   return badges
 }
@@ -63,7 +86,7 @@ export default function ReporteDiario() {
   const [categoriaId, setCategoriaId] = useState('todas')
   const [page, setPage] = useState(1)
 
-  const [data, setData] = useState<AsistenciaDiariaItem[]>([])
+  const [data, setData] = useState<ReporteDiarioItem[]>([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -82,12 +105,7 @@ export default function ReporteDiario() {
     setLoading(true)
     setError('')
     try {
-      const res = await asistenciaService.getDiaria({
-        fecha,
-        categoria: categoriaId,
-        page,
-        per_page: PER_PAGE
-      })
+      const res = await reporteService.getDiario(fecha, categoriaId, page, PER_PAGE)
       setData(res.data)
       setTotal(res.total)
     } catch {
@@ -200,7 +218,7 @@ export default function ReporteDiario() {
                   const badges = estadoBadges(item)
                   return (
                     <tr
-                      key={item.asistencia_id}
+                      key={item.numero_empleado}
                       className="border-b border-gray-100 hover:bg-gray-50/60 transition-colors"
                     >
                       <td className="px-4 py-3 text-sm font-medium text-quintal">
