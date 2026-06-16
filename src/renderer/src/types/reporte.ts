@@ -21,6 +21,25 @@ export interface ReporteSemanalResponse {
   data: ReporteSemanalItem[]
 }
 
+export interface ReporteDiarioItem {
+  numero_empleado: string
+  nombre: string
+  categoria: string
+  horario: string | null
+  entrada_real: string | null
+  salida_real: string | null
+  estado: string
+  tuvo_retardo: number
+  salio_antes: number
+  actividad: string | null
+}
+
+export interface ReporteDiarioResponse {
+  fecha: string
+  total: number
+  data: ReporteDiarioItem[]
+}
+
 export type FormatoExport = 'pdf' | 'excel'
 
 /** Significado de cada indicador del reporte semanal. */

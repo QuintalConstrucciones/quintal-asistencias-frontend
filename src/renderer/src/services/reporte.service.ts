@@ -1,5 +1,5 @@
 import api from '@/services/api'
-import type { ReporteSemanalResponse, FormatoExport } from '@/types/reporte'
+import type { ReporteSemanalResponse, ReporteDiarioResponse, FormatoExport } from '@/types/reporte'
 
 const EXT: Record<FormatoExport, string> = { pdf: 'pdf', excel: 'xlsx' }
 
@@ -27,6 +27,18 @@ export const reporteService = {
   async getSemanal(fechaInicio: string, fechaFin: string): Promise<ReporteSemanalResponse> {
     const { data } = await api.get('/reportes/semanal', {
       params: { fecha_inicio: fechaInicio, fecha_fin: fechaFin }
+    })
+    return data
+  },
+
+  async getDiario(
+    fecha: string,
+    categoria: string,
+    page: number,
+    perPage: number
+  ): Promise<ReporteDiarioResponse> {
+    const { data } = await api.get('/reportes/diario', {
+      params: { fecha, categoria, page, per_page: perPage }
     })
     return data
   },

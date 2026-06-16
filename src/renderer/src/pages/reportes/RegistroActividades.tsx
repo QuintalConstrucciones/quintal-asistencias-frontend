@@ -1,10 +1,8 @@
 import { useState, useEffect, useCallback } from 'react'
-import { asistenciaService } from '@/services/asistencia.service'
 import { reporteService } from '@/services/reporte.service'
 import { categoriaService } from '@/services/configuracion.service'
-import type { AsistenciaDiariaItem } from '@/types/asistencia'
 import type { Categoria } from '@/types/configuracion'
-import type { FormatoExport } from '@/types/reporte'
+import type { FormatoExport, ReporteDiarioItem } from '@/types/reporte'
 import { useRegistrarExport } from '@/pages/reportes/reportesContext'
 
 const PER_PAGE = 25
@@ -18,7 +16,7 @@ export default function RegistroActividades() {
   const [categoriaId, setCategoriaId] = useState('todas')
   const [page, setPage] = useState(1)
 
-  const [data, setData] = useState<AsistenciaDiariaItem[]>([])
+  const [data, setData] = useState<ReporteDiarioItem[]>([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -37,12 +35,7 @@ export default function RegistroActividades() {
     setLoading(true)
     setError('')
     try {
-      const res = await asistenciaService.getDiaria({
-        fecha,
-        categoria: categoriaId,
-        page,
-        per_page: PER_PAGE
-      })
+      const res = await reporteService.getDiario(fecha, categoriaId, page, PER_PAGE)
       setData(res.data)
       setTotal(res.total)
     } catch {
@@ -139,10 +132,10 @@ export default function RegistroActividades() {
                 </tr>
               ) : (
                 data.map((item) => {
-                  const ausente = item.estado === 'falta'
+                  const ausente = item.estado === 'falta' || item.estado === 'descanso'
                   return (
                     <tr
-                      key={item.asistencia_id}
+                      key={item.numero_empleado}
                       className="border-b border-gray-100 hover:bg-gray-50/60 transition-colors"
                     >
                       <td
